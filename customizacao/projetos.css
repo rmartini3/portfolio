@@ -68,10 +68,11 @@
 
 .card-projeto-links {
   margin-top: auto; /* Empurra os links para o final do card */
+  display: flex;
 }
 
 .btn-projeto {
-  display: inline-block;
+  display: block;
   background-color: var(--color-accent);
   color: var(--color-bg-primary);
   padding: 0.6rem 1.2rem;
@@ -80,6 +81,7 @@
   font-weight: 600;
   text-align: center;
   transition: background-color 0.3s ease;
+  width: 100%;
 }
 
 .btn-projeto:hover {
