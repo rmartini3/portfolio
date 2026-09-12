@@ -12,14 +12,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Rafael Martiniano, especialista em TI com mais de 10 anos de experiência em Field Services, Service Desk e Monitoramento NOC.">
+  <meta name="description" content="Portfólio de Rafael Martiniano, Analista de Suporte Técnico com mais de 10 anos em Field Services, Service Desk, NOC e ambientes Microsoft.">
+  <link rel="canonical" href="https://rafael-martiniano.vercel.app/">
   
   <!-- Open Graph / LinkedIn / Instagram -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rafael-martiniano.vercel.app/">
   <meta property="og:title" content="Rafael Martiniano | Portfólio Profissional">
-  <meta property="og:description" content="Especialista em TI com mais de 10 anos de experiência em Field Services, Service Desk e Monitoramento NOC.">
-  <meta property="og:image" content="https://rafael-martiniano.vercel.app/imagem/og-image.png">
+  <meta property="og:description" content="Analista de Suporte Técnico com mais de 10 anos de experiência em Field Services, Service Desk, NOC e ambientes Microsoft.">
+  <meta property="og:image" content="https://rafael-martiniano.vercel.app/imagem/imgPortifolio/foto-perfil.jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="article:author" content="Rafael Martiniano">
@@ -27,17 +28,32 @@
   <meta property="og:locale" content="pt_BR">
 
   <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://rafael-martiniano.vercel.app/">
-  <meta property="twitter:title" content="Rafael Martiniano | Portfólio Profissional">
-  <meta property="twitter:description" content="Especialista em TI com mais de 10 anos de experiência em Field Services, Service Desk e Monitoramento NOC.">
-  <meta property="twitter:image" content="https://rafael-martiniano.vercel.app/imagem/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://rafael-martiniano.vercel.app/">
+  <meta name="twitter:title" content="Rafael Martiniano | Portfólio Profissional">
+  <meta name="twitter:description" content="Analista de Suporte Técnico com mais de 10 anos de experiência em Field Services, Service Desk, NOC e ambientes Microsoft.">
+  <meta name="twitter:image" content="https://rafael-martiniano.vercel.app/imagem/imgPortifolio/foto-perfil.jpeg">
 
   <title>Rafael Martiniano | Portfólio Profissional</title>
   <link rel="stylesheet" href="customizacao/visual.css">
   <link rel="stylesheet" href="customizacao/home.css">
   <link rel="icon" href="imagem/Logo/Logo_RM_Gold.png" type="image/png">
   <link rel="stylesheet" href="customizacao/mobile.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Rafael Martiniano",
+      "url": "https://rafael-martiniano.vercel.app/",
+      "jobTitle": "Analista de Suporte Técnico",
+      "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressRegion": "SP", "addressCountry": "BR" },
+      "knowsAbout": ["Suporte Técnico", "Field Services", "Service Desk", "NOC", "Microsoft 365", "Microsoft Intune", "Microsoft Entra ID", "Microsoft Azure", "Active Directory", "ITIL 4", "Gestão de Incidentes", "Análise de Causa Raiz"],
+      "sameAs": ["https://linkedin.com/in/rafael-martiniano", "https://github.com/rmartini3", "https://www.credly.com/users/rafael-martiniano"]
+    }
+  }
+  </script>
 </head>
 <body>
   <div id="preloader">
@@ -49,12 +65,15 @@
     <div class="preloader-content">
       <img src="imagem/Logo/Logo_RM_Gold.png" alt="Logo RM" class="preloader-logo" width="170">
 
-
       <div id="preloader-login-container">
+        <label for="preloader-name-input" class="sr-only">Seu nome, opcional</label>
         <input type="text" id="preloader-name-input" placeholder="Digite seu nome (Opcional)">
-        <p id="preloader-privacy-note">Nenhum dado é coletado ou armazenado.</p>
-        <p id="preloader-privacy-note">Isso é apenas um toque pessoal.</p>
-        <button id="preloader-enter-btn">Entrar</button>
+        <p class="preloader-privacy-note">Seu nome não é enviado nem armazenado.</p>
+        <p class="preloader-privacy-note">É apenas uma saudação pessoal.</p>
+        <div class="preloader-actions">
+          <button id="preloader-enter-btn" type="button">Entrar</button>
+          <button id="preloader-skip-btn" type="button">Continuar sem informar</button>
+        </div>
       </div>
 
       <div id="preloader-welcome-container" style="display: none;">
@@ -106,17 +125,17 @@
       </div>
       <div class="hero-container">
         <img src="imagem/imgPortifolio/foto-perfil.jpeg" alt="Foto de perfil de Rafael Martiniano, profissional de TI." class="foto-perfil destaque">
-        <h1>Transformando TI em resultados</h1>
+        <h1>Analista de Suporte Técnico</h1>
         <p class="subheadline">
-        +10 anos de experiência | <strong>Organizações de diferentes portes e segmentos</strong> | 100% satisfação executiva
+        +10 anos de experiência | <strong>Field Services, Service Desk e NOC</strong> | Operações críticas e ambientes Microsoft
         </p>
         <p>
-          Especialista em <strong>Field Services, Service Desk e Monitoramento NOC</strong>.<br>
-          Pronto para elevar a performance e a segurança do seu negócio.
+          Atuação com <strong>Microsoft 365, Intune, Entra ID, Azure, Active Directory, atendimento VIP e gestão de incidentes</strong>.<br>
+          Suporte técnico orientado à disponibilidade, segurança e continuidade operacional.
         </p>
         <div class="botoes-hero">
           <a href="subpaginas/experiencia.html" class="botao-destaque">Ver trajetória</a>
-          <a href="subpaginas/contato.html" class="botao-secundario">Fale comigo</a>
+          <a href="subpaginas/contato.html" class="botao-secundario">Entrar em contato</a>
         </div>
       </div>
     </section>
@@ -124,10 +143,10 @@
     <!-- EMPRESAS (SHOWCASE) -->
     <section id="empresas">
       <div class="container">
-        <h2>Confiança de grandes empresas</h2>
+        <h2>Experiência em ambientes corporativos</h2>
         <ul class="logos-empresas">
           <!-- Ordem cronológica da mais recente para a mais antiga -->
-		  <li><a href="https://www.concentrix.com/pt-br/" target="_blank" rel="noopener noreferrer" aria-label="Visite o site da Concentrix"><img src="https://www.concentrix.com/wp-content/uploads/2026/04/concentrix_logo-1.webp"Logo da Concentrix></a></li>	
+          <li><a href="https://www.concentrix.com/pt-br/" target="_blank" rel="noopener noreferrer" aria-label="Visite o site da Concentrix"><img src="https://www.concentrix.com/wp-content/uploads/2026/04/concentrix_logo-1.webp" alt="Logo da Concentrix"></a></li>
           <li><a href="https://ss3tecnologia.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Visite o site da SS3 Informática"><img src="imagem/Logo/Empresas/Logo_SS3.png" alt="Logo da SS3 Informática"></a></li>
 	      <li><a href="https://beytech.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Visite o site da Beytech"><img src="imagem/Logo/Empresas/Logo_Beytech.png" alt="Logo da Beytech"></a></li>
           <li><a href="https://strati.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Visite o site da Strati"><img src="imagem/Logo/Empresas/Logo_Strati.png" alt="Logo da Strati"></a></li>
@@ -171,8 +190,9 @@
     <!-- CTA FINAL -->
     <section id="cta">
       <div class="container cta-container">
-        <h2>Pronto para conhecer minha jornada completa?</h2>
-        <a href="subpaginas/sobre.html" class="botao-destaque">Explore meu Portfólio</a>
+        <h2>Vamos conversar sobre uma oportunidade?</h2>
+        <p>Estou disponível para oportunidades em Suporte Técnico, Field Services, Service Desk e NOC.</p>
+        <a href="subpaginas/contato.html" class="botao-destaque">Entrar em contato</a>
       </div>
     </section>
   </main>

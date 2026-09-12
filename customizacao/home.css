@@ -107,14 +107,14 @@
 /* ==== SEÇÃO EMPRESAS ==== */
 #empresas {
   padding: 3rem 2rem;
-  /* Novo fundo em gradiente para garantir contraste em ambos os temas */
-  background: linear-gradient(135deg, #1c3d5a, #112132);
+  background: linear-gradient(135deg, var(--color-bg-secondary), var(--color-bg-primary));
+  color: var(--color-text-primary);
   text-align: center;
 }
 
 #empresas h2 {
   margin-bottom: 2rem;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
@@ -208,7 +208,7 @@
   background: #fff;
 }
 
-/* Adicionando o CSS do preloader-logo */
+/* ==== Preloader ==== */
 .preloader-logo {
     width: 150px; /* Ajuste o tamanho conforme necessário */
     height: auto;
@@ -217,6 +217,23 @@
 }
 
 @-webkit-keyframes pulse {
+    0% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        -webkit-transform: scale(1.05);
+        transform: scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
 @keyframes pulse {
     0% {
         -webkit-transform: scale(1);
@@ -233,6 +250,18 @@
         transform: scale(1);
         opacity: 0.8;
     }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* =================================================

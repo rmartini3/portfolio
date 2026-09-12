@@ -30,6 +30,7 @@ if (preloader) {
     const loginContainer = document.getElementById('preloader-login-container');
     const nameInput = document.getElementById('preloader-name-input');
     const enterBtn = document.getElementById('preloader-enter-btn');
+    const skipBtn = document.getElementById('preloader-skip-btn');
 
     // --- FUNÇÕES DE SETUP ---
     const setupClock = () => {
@@ -70,7 +71,7 @@ if (preloader) {
     };
 
     const handleEnter = () => {
-      const userName = nameInput.value.trim();
+      const userName = nameInput ? nameInput.value.trim() : '';
       const hour = new Date(new Date().toLocaleString("en-US", {timeZone: "America/Sao_Paulo"})).getHours();
       
       let greeting;
@@ -92,7 +93,8 @@ if (preloader) {
 
       loginContainer.parentNode.replaceChild(finalMessage, loginContainer);
 
-      setTimeout(hidePreloader, 3000);
+      const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
+      setTimeout(hidePreloader, delay);
     };
 
     // --- INICIALIZAÇÃO ---
@@ -103,7 +105,13 @@ if (preloader) {
     const preloaderBackground = document.getElementById('preloader-background');
     setupAnimatedBackground(preloaderBackground, 100);
 
-    enterBtn.addEventListener('click', handleEnter);
+    if (enterBtn) {
+      enterBtn.addEventListener('click', handleEnter);
+      nameInput?.addEventListener('keydown', event => {
+        if (event.key === 'Enter') handleEnter();
+      });
+    }
+    skipBtn?.addEventListener('click', hidePreloader);
   }
 }
 
@@ -135,6 +143,8 @@ const themeManager = {
         sunIcon.classList.add('visible');
         moonIcon.classList.remove('visible');
       }
+      button.setAttribute('aria-pressed', theme === 'dark');
+      button.setAttribute('aria-label', theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro');
     });
   },
 
@@ -164,17 +174,21 @@ document.addEventListener('DOMContentLoaded', () => {
   /**
    * Animação de fade-in para seções ao rolar a página.
    */
-  const fadeInObserver = new IntersectionObserver(entries => {
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('main > section, .sobre-info, .timeline-item, .habilidade, .cert-card, .card-projeto').forEach(el => el.classList.add('visible'));
+  }
+
+  const fadeInObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
         fadeInObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.1 }) : null;
 
   document.querySelectorAll('main > section, .sobre-info, .timeline-item, .habilidade, .cert-card, .card-projeto').forEach(el => {
-    fadeInObserver.observe(el);
+    if (fadeInObserver) fadeInObserver.observe(el);
   });
 
   // =================================================================================

@@ -112,6 +112,10 @@ header nav ul {
 .nav-mobile a.active { color: var(--color-accent-hover); }
 .nav-mobile #theme-toggle { display: flex; }
 
+.nav-mobile a:focus-visible {
+  outline-color: #fff;
+}
+
 
 /* --- Ícone do Menu Hambúrguer --- */
 

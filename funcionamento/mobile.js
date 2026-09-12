@@ -7,12 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('header');
   const mainNav = document.querySelector('header nav');
   const themeToggleBtn = document.getElementById('theme-toggle');
+  if (!header) return;
   const headerActions = header.querySelector('.header-actions');
   const logoWrapper = header.querySelector('.logo-link-wrapper'); 
   
   // Cria o container do menu móvel APENAS UMA VEZ
   const mobileNavContainer = document.createElement('div');
   mobileNavContainer.className = 'nav-mobile';
+  mobileNavContainer.id = 'mobile-navigation';
   mobileNavContainer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(mobileNavContainer);
 
@@ -20,6 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
     console.warn('Elementos essenciais não foram encontrados. Verifique seu HTML.');
     return;
   }
+
+  menuToggle.setAttribute('aria-controls', 'mobile-navigation');
 
   // Função central para re-arranjar elementos com base no tamanho da tela
   const arrangeNavElements = () => {
@@ -87,6 +91,19 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         // Menu fechado: Move o botão de tema de volta para o headerActions (coluna 3)
         headerActions.appendChild(themeToggleBtn); 
+      }
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobileNavContainer.classList.contains('is-active')) {
+      menuToggle.classList.remove('is-active');
+      mobileNavContainer.classList.remove('is-active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      mobileNavContainer.setAttribute('aria-hidden', 'true');
+      menuToggle.focus();
+      if (window.innerWidth <= 768 && !headerActions.contains(themeToggleBtn)) {
+        headerActions.appendChild(themeToggleBtn);
       }
     }
   });

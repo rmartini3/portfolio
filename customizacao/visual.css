@@ -43,11 +43,32 @@
 /* ==== Reset ==== */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+*:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 /* ==== Fontes ==== */
 @font-face {
   font-family: 'Montserrat';
   src: url('../fonte/Montserrat[wght].ttf') format('truetype');
   font-weight: 400 700;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 @font-face {
   font-family: 'Roboto';
@@ -306,9 +327,17 @@ footer {
 .preloader-box {
   width: 10vw;
   height: 10vw;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.03);
+  background: var(--color-cube);
+  border: 1px solid var(--color-border);
+  opacity: 0.22;
   animation: preloader-rotate 15s linear infinite;
+}
+
+.preloader-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
 }
 
 @keyframes preloader-rotate {
@@ -339,7 +368,9 @@ footer {
   max-width: 320px;
 }
 
-#preloader-name-input, #preloader-enter-btn {
+#preloader-name-input,
+#preloader-enter-btn,
+#preloader-skip-btn {
   width: 100%;
   padding: 0.8rem;
   border-radius: 6px;
@@ -361,9 +392,17 @@ footer {
   border: none;
 }
 
-#preloader-privacy-note {
+.preloader-privacy-note {
   font-size: 0.8rem;
   color: var(--color-text-secondary);
+  text-align: center;
+}
+
+#preloader-skip-btn {
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  font-size: 0.85rem;
 }
 
 #preloader-final-message {
