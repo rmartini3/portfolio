@@ -23,6 +23,12 @@ yarn-error.log*
 .env.local
 .env.*.local
 
+# Dados locais e documentos pessoais
+/.gitconfig
+/.vs/
+/Curriculo Rafael Linkedin.pdf
+/docs/Curriculo Rafael.pdf
+
 # Arquivos de build ou distribuição (se aplicável no futuro)
 dist/
 build/

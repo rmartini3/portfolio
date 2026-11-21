@@ -142,6 +142,7 @@
   transform: scale(1.05); /* Efeito sutil de zoom */
 }
 
+
 /* ==== SEÇÃO DIFERENCIAIS ==== */
 #diferenciais {
   padding: 4rem 2rem;
@@ -205,7 +206,7 @@
 }
 
 #cta .botao-destaque:hover {
-  background: #fff;
+  background: var(--color-card-bg);
 }
 
 /* ==== Preloader ==== */

@@ -11,22 +11,8 @@
 
 /* ==== Temas e Variáveis de Cor ==== */
 :root {
-  /* Tema Claro */
-  --color-bg-primary: #f8f9fa;      /* Fundo principal mais suave */
-  --color-bg-secondary: #e9ecef;    /* Fundo secundário ajustado */
-  --color-border: #dee2e6;          /* Borda ajustada para o novo fundo */
-  --color-text-primary: #24292e;
-  --color-text-secondary: #586069;
-  --color-accent: #0366d6;
-  --color-accent-hover: #005cc5;
-  --color-card-bg: #ffffff;         /* Cards brancos para contraste */
-  --color-card-bg-hover: #f0f2f5;
-  --shadow-color: rgba(0, 0, 0, 0.1);
-  --color-cube: #e9ecef;
-}
-
-[data-theme='dark'] {
-  /* Tema Escuro */
+  color-scheme: dark;
+  /* Tema Escuro padrão */
   --color-bg-primary: #0d1117;
   --color-bg-secondary: #161b22;
   --color-border: #21262d;
@@ -34,10 +20,32 @@
   --color-text-secondary: #8b949e;
   --color-accent: #58a6ff;
   --color-accent-hover: #79c0ff;
+  --color-accent-border: rgba(88, 166, 255, 0.28);
+  --color-accent-border-strong: rgba(88, 166, 255, 0.4);
   --color-card-bg: #21262d;
   --color-card-bg-hover: #2d333b;
+  --color-sun: #FFD700;
   --shadow-color: rgba(88, 166, 255, 0.07);
   --color-cube: rgba(255, 255, 255, 0.15);
+  --preloader-cube-opacity: 0.22;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg-primary: #f1f5f9;
+  --color-bg-secondary: #e2e8f0;
+  --color-border: #cbd5e1;
+  --color-text-primary: #24292e;
+  --color-text-secondary: #475569;
+  --color-accent: #0366d6;
+  --color-accent-hover: #005cc5;
+  --color-accent-border: rgba(3, 102, 214, 0.28);
+  --color-accent-border-strong: rgba(3, 102, 214, 0.4);
+  --color-card-bg: #ffffff;
+  --color-card-bg-hover: #e8edf4;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --color-cube: #cbd5e1;
+  --preloader-cube-opacity: 0.4;
 }
 
 /* ==== Reset ==== */
@@ -146,7 +154,8 @@ nav {
   justify-self: end; /* Alinha as ações à direita */
 }
 
-#theme-toggle {
+#theme-toggle,
+#preloader-theme-toggle {
   background: transparent;
   border: 1px solid var(--color-border);
   color: var(--color-text-primary);
@@ -162,7 +171,8 @@ nav {
   position: relative; /* Garante o contexto de posicionamento para os ícones */
 }
 
-#theme-toggle:hover {
+#theme-toggle:hover,
+#preloader-theme-toggle:hover {
   background-color: var(--color-border);
 }
 
@@ -189,6 +199,7 @@ footer {
   position: fixed;
   bottom: 0;
   left: 0;
+  right: 0;
   width: 100%;
   background: var(--color-bg-secondary);
   border-top: 1px solid var(--color-border);
@@ -329,7 +340,7 @@ footer {
   height: 10vw;
   background: var(--color-cube);
   border: 1px solid var(--color-border);
-  opacity: 0.22;
+  opacity: var(--preloader-cube-opacity);
   animation: preloader-rotate 15s linear infinite;
 }
 
@@ -357,6 +368,13 @@ footer {
   flex-direction: column;
   align-items: center;
   gap: 2rem;
+  width: calc(100% - 2rem);
+  max-width: 440px;
+  padding: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-card-bg);
+  box-shadow: 0 16px 40px var(--shadow-color);
 }
 
 #preloader-login-container {
@@ -432,11 +450,12 @@ footer {
   color: var(--color-text-secondary);
 }
 
-#preloader-tod-icon {
+#preloader-theme-toggle {
   width: 30px;
   height: 30px;
   position: absolute; /* Posicionamento absoluto em relação à barra */
   right: 2rem;
+  z-index: 11;
 }
 
 .sun, .moon {
@@ -454,9 +473,9 @@ footer {
 }
 
 .sun {
-  background: #FFD700;
+  background: var(--color-sun);
   border-radius: 50%;
-  box-shadow: 0 0 8px #FFD700, 0 0 15px #FFD700;
+  box-shadow: 0 0 8px var(--color-sun), 0 0 15px var(--color-sun);
 }
 
 .moon {
@@ -494,18 +513,33 @@ footer {
 /* ==== Responsividade do Rodapé ==== */
 @media (max-width: 768px) {
   body {
-    padding-bottom: 180px; /* Aumenta o espaço para o rodapé em telas menores */
+    padding-bottom: 0;
   }
 
   footer {
+    position: static;
     flex-direction: column;
     text-align: center;
-    gap: 1.5rem;
+    gap: 1rem;
+    padding: 1.25rem 1rem;
   }
 
   .footer-col {
     width: 100%;
     text-align: center;
+  }
+
+  .footer-tech h4 {
+    margin-bottom: 0.5rem;
+  }
+
+  .tech-icons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-social {
+    justify-content: center;
   }
 
   .footer-tech, .footer-social {

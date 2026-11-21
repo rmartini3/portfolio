@@ -26,7 +26,6 @@ if (preloader) {
   } else {
     // --- ELEMENTOS ---
     const clockElement = document.getElementById('preloader-clock');
-    const todIconContainer = document.getElementById('preloader-tod-icon');
     const loginContainer = document.getElementById('preloader-login-container');
     const nameInput = document.getElementById('preloader-name-input');
     const enterBtn = document.getElementById('preloader-enter-btn');
@@ -50,18 +49,6 @@ if (preloader) {
       };
       updateClock();
       setInterval(updateClock, 1000);
-    };
-
-    const setupTimeOfDayIcon = () => {
-      const sun = document.createElement('div');
-      sun.className = 'sun';
-      const moon = document.createElement('div');
-      moon.className = 'moon';
-      todIconContainer.appendChild(sun);
-      todIconContainer.appendChild(moon);
-      const hour = new Date(new Date().toLocaleString("en-US", {timeZone: "America/Sao_Paulo"})).getHours();
-      if (hour >= 6 && hour < 18) sun.classList.add('visible');
-      else moon.classList.add('visible');
     };
 
     // --- FUNÇÕES DE TRANSIÇÃO ---
@@ -98,10 +85,7 @@ if (preloader) {
     };
 
     // --- INICIALIZAÇÃO ---
-    if (clockElement && todIconContainer) {
-      setupClock();
-      setupTimeOfDayIcon();
-    }
+    if (clockElement) setupClock();
     const preloaderBackground = document.getElementById('preloader-background');
     setupAnimatedBackground(preloaderBackground, 100);
 
@@ -121,7 +105,7 @@ if (preloader) {
 const themeManager = {
   apply(theme) {
     document.body.dataset.theme = theme;
-    localStorage.setItem('theme', theme);
+    sessionStorage.setItem('theme', theme);
     this.updateIcons(theme);
   },
 
@@ -131,12 +115,12 @@ const themeManager = {
   },
 
   updateIcons(theme) {
-    document.querySelectorAll('#theme-toggle').forEach(button => {
+    document.querySelectorAll('#theme-toggle, #preloader-theme-toggle').forEach(button => {
       const sunIcon = button.querySelector('.sun');
       const moonIcon = button.querySelector('.moon');
       if (!sunIcon || !moonIcon) return;
 
-      if (theme === 'light') {
+      if (theme === 'dark') {
         sunIcon.classList.remove('visible');
         moonIcon.classList.add('visible');
       } else {
@@ -151,18 +135,17 @@ const themeManager = {
   listenForClicks() {
     // Usa delegação de eventos para funcionar com botões clonados
     document.body.addEventListener('click', (event) => {
-      if (event.target.closest('#theme-toggle')) {
+      if (event.target.closest('#theme-toggle, #preloader-theme-toggle')) {
         this.toggle();
       }
     });
   }
 };
 
-// Aplica o tema inicial assim que o script carrega
+// Uma nova sessão começa no escuro; a escolha permanece ao navegar nesta aba.
 (() => {
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+  const savedTheme = sessionStorage.getItem('theme');
+  const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
   themeManager.apply(initialTheme);
 })();
 
