@@ -1,24 +1,24 @@
 <!-- ==========================================================================
      PÁGINA: Projetos (projetos.html)
      DESCRIÇÃO: Página para exibir os projetos do portfólio.
-     ATUALIZAÇÃO: 2024-10-27 | Rafael Martiniano
+     ATUALIZAÇÃO: 2026-12-02 | Rafael Martiniano
      MODIFICAÇÕES:
-       - Seção de projetos comentada temporariamente.
-       - Reativado link "Projetos" na navegação.
+       - Adicionado o projeto Controle de Horas RM.
+       - Atualizados metadados e dados estruturados dos projetos.
      ========================================================================== -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Conheça os projetos de Rafael Martiniano em IA para operações de TI, Microsoft Cloud, governança e validação local de código HTML, CSS e JavaScript.">
+  <meta name="description" content="Conheça os projetos de Rafael Martiniano em IA para operações de TI, controle de horas para profissionais PJ, qualidade de código e Microsoft Cloud.">
   <link rel="canonical" href="https://rafael-martiniano.vercel.app/subpaginas/projetos.html">
 
   <!-- Open Graph / LinkedIn / Instagram -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rafael-martiniano.vercel.app/subpaginas/projetos.html">
   <meta property="og:title" content="Projetos - Rafael Martiniano">
-  <meta property="og:description" content="Conheça os projetos de Rafael Martiniano em IA para operações de TI, Microsoft Cloud, governança e validação local de código HTML, CSS e JavaScript.">
+  <meta property="og:description" content="Conheça os projetos de Rafael Martiniano em IA para operações de TI, controle de horas para profissionais PJ, qualidade de código e Microsoft Cloud.">
   <meta property="og:image" content="https://rafael-martiniano.vercel.app/imagem/imgPortifolio/foto-perfil.jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://rafael-martiniano.vercel.app/subpaginas/projetos.html">
   <meta name="twitter:title" content="Projetos - Rafael Martiniano">
-  <meta name="twitter:description" content="Conheça os projetos de Rafael Martiniano em IA para operações de TI, Microsoft Cloud, governança e validação local de código HTML, CSS e JavaScript.">
+  <meta name="twitter:description" content="Conheça os projetos de Rafael Martiniano em IA para operações de TI, controle de horas para profissionais PJ, qualidade de código e Microsoft Cloud.">
   <meta name="twitter:image" content="https://rafael-martiniano.vercel.app/imagem/imgPortifolio/foto-perfil.jpeg">
 
   <title>Projetos - Rafael Martiniano</title>
@@ -44,7 +44,7 @@
     "@type":"CollectionPage",
     "name":"Projetos autorais de Rafael Martiniano",
     "author":{"@type":"Person","name":"Rafael Martiniano","url":"https://rafael-martiniano.vercel.app/"},
-    "about":["IA aplicada a operações de TI","Python","Microsoft Cloud","DevSecOps","Governança","Qualidade de código"],
+    "about":["IA aplicada a operações de TI","Controle de horas para profissionais PJ","Qualidade de código","Microsoft Cloud","DevSecOps","Governança"],
     "mainEntity":{
       "@type":"ItemList",
       "itemListElement":[
@@ -63,6 +63,16 @@
           "position":2,
           "item":{
             "@type":"CreativeWork",
+            "name":"Controle de Horas RM",
+            "url":"https://github.com/rmartini3/Controle_de_Horas",
+            "description":"Ferramenta gratuita para profissionais PJ registrarem jornadas e acompanharem horas por cliente, localmente no navegador."
+          }
+        },
+        {
+          "@type":"ListItem",
+          "position":3,
+          "item":{
+            "@type":"CreativeWork",
             "name":"Validador de Códigos",
             "url":"https://github.com/rmartini3/code-validator",
             "description":"Ferramenta front-end para analisar e formatar HTML, CSS e JavaScript localmente no navegador."
@@ -70,7 +80,7 @@
         },
         {
           "@type":"ListItem",
-          "position":3,
+          "position":4,
           "item":{
             "@type":"CreativeWork",
             "name":"Microsoft Cloud Study Hub",
@@ -117,9 +127,10 @@
       <section class="page-hero">
           <p class="projetos-eyebrow">Portfólio técnico</p>
           <h1>Projetos autorais</h1>
-          <p>Iniciativas práticas em IA para operações de TI, qualidade de código e Microsoft Cloud, com foco em segurança, automação e aprendizado contínuo.</p>
+          <p>Iniciativas práticas em IA para operações de TI, produtividade PJ, qualidade de código e Microsoft Cloud, com foco em segurança, automação e aprendizado contínuo.</p>
           <ul class="projetos-areas" aria-label="Áreas dos projetos">
               <li>IA aplicada</li>
+              <li>Produtividade PJ</li>
               <li>Qualidade de código</li>
               <li>Cloud e DevSecOps</li>
           </ul>
@@ -150,6 +161,37 @@
               </div>
               <div class="card-projeto-links">
                   <a href="https://github.com/rmartini3/ia-assistente-ti" target="_blank" rel="noopener noreferrer" class="btn-projeto" aria-label="Explorar o projeto Assistente de IA para Profissionais de TI no GitHub">
+                      Explorar projeto no GitHub
+                  </a>
+              </div>
+          </div>
+      </article>
+
+      <!-- Card do Projeto: Controle de Horas RM -->
+      <article class="card-projeto">
+          <div class="card-projeto-body">
+              <div class="card-projeto-meta">
+                  <span class="projeto-badge">Produtividade para PJ</span>
+                  <span class="projeto-badge projeto-status">Disponível · v1.0</span>
+              </div>
+              <h2 class="card-projeto-titulo">Controle de Horas RM</h2>
+              <p class="card-projeto-descricao">Ferramenta gratuita para profissionais PJ registrarem jornadas e acompanharem horas por cliente, diretamente no navegador.</p>
+              <ul class="card-projeto-destaques" aria-label="Destaques do Controle de Horas RM">
+                  <li><strong>Jornada:</strong> registro em quatro batidas e lançamentos manuais; consultas por dia, semana, quinzena, mês e ano.</li>
+                  <li><strong>Relatórios:</strong> exportação CSV/Excel, relatório mensal em PDF e importação de planilhas CSV/XLSX.</li>
+                  <li><strong>Dados:</strong> backup e restauração JSON, cadastro de clientes e projetos e layout adaptável para dispositivos móveis.</li>
+              </ul>
+              <p class="card-projeto-nota"><strong>Privacidade:</strong> os dados ficam no armazenamento local do navegador; não há servidor, login ou sincronização. O app não criptografa esses dados — proteja o perfil do navegador e mantenha backups seguros.</p>
+              <div class="card-projeto-tags">
+                  <span class="tag">HTML</span>
+                  <span class="tag">CSS</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">LocalStorage</span>
+                  <span class="tag">CSV / XLSX</span>
+                  <span class="tag">PDF</span>
+              </div>
+              <div class="card-projeto-links">
+                  <a href="https://github.com/rmartini3/Controle_de_Horas" target="_blank" rel="noopener noreferrer" class="btn-projeto" aria-label="Explorar o projeto Controle de Horas RM no GitHub">
                       Explorar projeto no GitHub
                   </a>
               </div>
