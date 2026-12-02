@@ -11,14 +11,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Projetos autorais de Rafael Martiniano em IA aplicada a suporte de TI, Python, Streamlit, Microsoft Cloud, DevSecOps e governança.">
+  <meta name="description" content="Conheça os projetos de Rafael Martiniano em IA para operações de TI, Microsoft Cloud, governança e validação local de código HTML, CSS e JavaScript.">
   <link rel="canonical" href="https://rafael-martiniano.vercel.app/subpaginas/projetos.html">
 
   <!-- Open Graph / LinkedIn / Instagram -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rafael-martiniano.vercel.app/subpaginas/projetos.html">
   <meta property="og:title" content="Projetos - Rafael Martiniano">
-  <meta property="og:description" content="Projetos de Rafael Martiniano: Assistente de IA para TI e Validador de Códigos HTML, CSS e JavaScript.">
+  <meta property="og:description" content="Conheça os projetos de Rafael Martiniano em IA para operações de TI, Microsoft Cloud, governança e validação local de código HTML, CSS e JavaScript.">
   <meta property="og:image" content="https://rafael-martiniano.vercel.app/imagem/imgPortifolio/foto-perfil.jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://rafael-martiniano.vercel.app/subpaginas/projetos.html">
   <meta name="twitter:title" content="Projetos - Rafael Martiniano">
-  <meta name="twitter:description" content="Projetos autorais em IA aplicada a suporte de TI, Python, Streamlit, Microsoft Cloud, DevSecOps e governança.">
+  <meta name="twitter:description" content="Conheça os projetos de Rafael Martiniano em IA para operações de TI, Microsoft Cloud, governança e validação local de código HTML, CSS e JavaScript.">
   <meta name="twitter:image" content="https://rafael-martiniano.vercel.app/imagem/imgPortifolio/foto-perfil.jpeg">
 
   <title>Projetos - Rafael Martiniano</title>
@@ -44,7 +44,42 @@
     "@type":"CollectionPage",
     "name":"Projetos autorais de Rafael Martiniano",
     "author":{"@type":"Person","name":"Rafael Martiniano","url":"https://rafael-martiniano.vercel.app/"},
-    "about":["IA aplicada a suporte de TI","Python","Microsoft Cloud","DevSecOps","Governança"]
+    "about":["IA aplicada a operações de TI","Python","Microsoft Cloud","DevSecOps","Governança","Qualidade de código"],
+    "mainEntity":{
+      "@type":"ItemList",
+      "itemListElement":[
+        {
+          "@type":"ListItem",
+          "position":1,
+          "item":{
+            "@type":"CreativeWork",
+            "name":"Assistente de IA para Profissionais de TI",
+            "url":"https://github.com/rmartini3/ia-assistente-ti",
+            "description":"Copiloto para diagnósticos, troubleshooting, playbooks e análise operacional em suporte, NOC, SOC e Cloud."
+          }
+        },
+        {
+          "@type":"ListItem",
+          "position":2,
+          "item":{
+            "@type":"CreativeWork",
+            "name":"Validador de Códigos",
+            "url":"https://github.com/rmartini3/code-validator",
+            "description":"Ferramenta front-end para analisar e formatar HTML, CSS e JavaScript localmente no navegador."
+          }
+        },
+        {
+          "@type":"ListItem",
+          "position":3,
+          "item":{
+            "@type":"CreativeWork",
+            "name":"Microsoft Cloud Study Hub",
+            "url":"https://github.com/rmartini3/microsoft-cloud-study-hub",
+            "description":"Ecossistema de estudos para AZ-900, SC-900 e AZ-104 com práticas de Agile, ALM e DevSecOps."
+          }
+        }
+      ]
+    }
   }
   </script>
 </head>
@@ -80,32 +115,42 @@
 
   <main class="container">
       <section class="page-hero">
+          <p class="projetos-eyebrow">Portfólio técnico</p>
           <h1>Projetos autorais</h1>
-          <p>Aplicações práticas que conectam suporte de TI, automação, IA, Cloud e governança.</p>
+          <p>Iniciativas práticas em IA para operações de TI, qualidade de código e Microsoft Cloud, com foco em segurança, automação e aprendizado contínuo.</p>
+          <ul class="projetos-areas" aria-label="Áreas dos projetos">
+              <li>IA aplicada</li>
+              <li>Qualidade de código</li>
+              <li>Cloud e DevSecOps</li>
+          </ul>
       </section>
 
-      <div class="projetos-grid">
+      <section class="projetos-grid" aria-label="Projetos autorais">
       <!-- Card do Projeto: Assistente de IA para Profissionais de TI -->
-      <article class="card-projeto">
+      <article class="card-projeto card-projeto-destaque">
           <div class="card-projeto-body">
-              <h3 class="card-projeto-titulo">Assistente de IA para Profissionais de TI</h3>
-              <p class="card-projeto-descricao">
-                  <strong>Problema:</strong> profissionais de suporte precisam consultar scripts, logs e referências técnicas durante incidentes.<br><br>
-                  <strong>Solução:</strong> aplicação de apoio operacional para Suporte Técnico, Service Desk, Field Services, NOC e SOC, desenvolvida com Streamlit e integrada à API da Groq.<br><br>
-                  <strong>Recursos:</strong> Central de Ajuda/FAQ, validador de scripts, visualizador de logs multi-formato, tratamento de erros e referências W3C, NIST, ITIL, COBIT e ISO.<br><br>
-                  <strong>Status:</strong> versão 1.1 disponível.
-              </p>
-              <div class="card-projeto-tags">
+              <div class="card-projeto-meta">
+                  <span class="projeto-badge projeto-badge-destaque">Projeto em destaque</span>
+                  <span class="projeto-badge projeto-status">Disponível · v1.1</span>
+              </div>
+              <h2 class="card-projeto-titulo">Assistente de IA para Profissionais de TI</h2>
+              <p class="card-projeto-descricao">Copiloto para ajudar equipes de Suporte, Service Desk, Field Services, NOC e SOC a investigar problemas e consultar procedimentos técnicos.</p>
+              <ul class="card-projeto-destaques" aria-label="Destaques do Assistente de IA">
+                  <li><strong>Diagnóstico:</strong> conversa técnica, análise assistida de logs e consulta a referências.</li>
+                  <li><strong>Operação:</strong> playbooks para cenários recorrentes e exportação das conversas em Markdown.</li>
+                  <li><strong>Scripts:</strong> validação estática e sugestões de melhoria, sem executar o código enviado.</li>
+              </ul>
+              <p class="card-projeto-nota"><strong>Uso responsável:</strong> as respostas e análises são indicativas; valide recomendações em ambiente de testes. Construído em Python e Streamlit, integrado à API da Groq.</p>
+              <div class="card-projeto-tags" aria-label="Tecnologias e áreas">
                   <span class="tag">Python</span>
                   <span class="tag">Streamlit</span>
                   <span class="tag">Groq</span>
-                  <span class="tag">Validador de Scripts</span>
-                  <span class="tag">Análise de Logs</span>
-                  <span class="tag">FAQ</span>
+                  <span class="tag">NOC / SOC</span>
+                  <span class="tag">ITSM</span>
               </div>
               <div class="card-projeto-links">
-                  <a href="https://github.com/rmartini3/ia-assistente-ti" target="_blank" rel="noopener noreferrer" class="btn-projeto" aria-label="Ver o projeto Assistente de IA para Profissionais de TI no GitHub">
-                      Ver no GitHub
+                  <a href="https://github.com/rmartini3/ia-assistente-ti" target="_blank" rel="noopener noreferrer" class="btn-projeto" aria-label="Explorar o projeto Assistente de IA para Profissionais de TI no GitHub">
+                      Explorar projeto no GitHub
                   </a>
               </div>
           </div>
@@ -114,12 +159,18 @@
       <!-- Card do Projeto: Validador de Códigos -->
       <article class="card-projeto">
           <div class="card-projeto-body">
-              <h3 class="card-projeto-titulo">Validador de Códigos</h3>
-              <p class="card-projeto-descricao">
-                  Ferramenta front-end para analisar HTML, CSS e JavaScript diretamente no navegador, sem executar nem enviar o código para um servidor.<br><br>
-                  <strong>Recursos:</strong> análise de JavaScript com JSHint, verificações de HTML e CSS, formatação com Prettier e carregamento de arquivos de texto.<br><br>
-                  <strong>Status:</strong> versão 1.0.0 disponível.
-              </p>
+              <div class="card-projeto-meta">
+                  <span class="projeto-badge">Ferramenta de desenvolvimento</span>
+                  <span class="projeto-badge projeto-status">Disponível · v1.0.0</span>
+              </div>
+              <h2 class="card-projeto-titulo">Validador de Códigos</h2>
+              <p class="card-projeto-descricao">Validador front-end para encontrar problemas e formatar HTML, CSS e JavaScript direto no navegador.</p>
+              <ul class="card-projeto-destaques" aria-label="Destaques do Validador de Códigos">
+                  <li><strong>Análise:</strong> JSHint para JavaScript e verificações básicas de acessibilidade HTML e consistência CSS.</li>
+                  <li><strong>Fluxo flexível:</strong> detecta a linguagem e analisa todo o conteúdo ou somente o trecho selecionado.</li>
+                  <li><strong>Formatação:</strong> Prettier para HTML, CSS e JavaScript; aceita arquivos de texto de até 1 MB.</li>
+              </ul>
+              <p class="card-projeto-nota"><strong>Privacidade:</strong> a análise ocorre localmente; o código não é executado nem enviado a um serviço remoto.</p>
               <div class="card-projeto-tags">
                   <span class="tag">JavaScript</span>
                   <span class="tag">HTML</span>
@@ -129,8 +180,8 @@
                   <span class="tag">Privacidade</span>
               </div>
               <div class="card-projeto-links">
-                  <a href="https://github.com/rmartini3/code-validator" target="_blank" rel="noopener noreferrer" class="btn-projeto" aria-label="Ver o projeto Validador de Códigos no GitHub">
-                      Ver no GitHub
+                  <a href="https://github.com/rmartini3/code-validator" target="_blank" rel="noopener noreferrer" class="btn-projeto" aria-label="Explorar o projeto Validador de Códigos no GitHub">
+                      Explorar projeto no GitHub
                   </a>
               </div>
           </div>
@@ -138,34 +189,36 @@
 
       <!-- Card do Projeto: Microsoft Cloud Study Hub -->
       <article class="card-projeto">
-  <div class="card-projeto-body">
-    <h3 class="card-projeto-titulo">Microsoft Cloud Study Hub</h3>
-    <p class="card-projeto-descricao">
-      Ecossistema para estudos práticos de aprendizado e governança focado nas certificações Microsoft Cloud AZ-900, SC-900 e AZ-104, além do uso prático do Pensamento Agil e uso prático do Scrum.
-      <br><br>
-      <strong>Solução:</strong> ambiente de estudos que simula engenharia de software e operações em nuvem, integrando Jira Software Cloud, GitHub, Azure DevOps e Confluence em uma estrutura de ALM e DevSecOps.
-      <br><br>
-      <strong>Status:</strong> em construção na Sprint 0, dedicada à configuração do ambiente, governança e conectores.
-    </p>
+          <div class="card-projeto-body">
+              <div class="card-projeto-meta">
+                  <span class="projeto-badge">Aprendizado e governança</span>
+                  <span class="projeto-badge projeto-status projeto-status-em-andamento">Em desenvolvimento</span>
+              </div>
+              <h2 class="card-projeto-titulo">Microsoft Cloud Study Hub</h2>
+              <p class="card-projeto-descricao">Ambiente de estudos práticos para certificações Microsoft Cloud, organizado com práticas de Agile, Scrum e governança de entregas.</p>
+              <ul class="card-projeto-destaques" aria-label="Destaques do Microsoft Cloud Study Hub">
+                  <li><strong>Trilhas:</strong> AZ-900, SC-900 e AZ-104.</li>
+                  <li><strong>Organização:</strong> Jira para backlog e sprints; GitHub para versionamento e artefatos.</li>
+                  <li><strong>Ecossistema:</strong> estrutura de ALM e DevSecOps, com integrações de Azure DevOps e Confluence em desenvolvimento.</li>
+              </ul>
+              <div class="card-projeto-tags">
+                  <span class="tag">AZ-900</span>
+                  <span class="tag">SC-900</span>
+                  <span class="tag">AZ-104</span>
+                  <span class="tag">Agile / Scrum</span>
+                  <span class="tag">DevSecOps</span>
+                  <span class="tag">Azure DevOps</span>
+                  <span class="tag">Jira</span>
+              </div>
 
-    <div class="card-projeto-tags">
-      <span class="tag">AZ-900</span>
-      <span class="tag">SC-900</span>
-      <span class="tag">AZ-104</span>
-      <span class="tag">DevSecOps</span>
-      <span class="tag">Azure DevOps</span>
-      <span class="tag">Jira</span>
-    </div>
-
-    <div class="card-projeto-links">
-      <a href="https://github.com/rmartini3/microsoft-cloud-study-hub" target="_blank" rel="noopener noreferrer" class="btn-projeto" aria-label="Ver o projeto Microsoft Cloud Study Hub no GitHub">
-        Ver no GitHub
-      </a>
-    </div>
-  </div>
-</article>
-
-      </div>
+              <div class="card-projeto-links">
+                  <a href="https://github.com/rmartini3/microsoft-cloud-study-hub" target="_blank" rel="noopener noreferrer" class="btn-projeto" aria-label="Explorar o projeto Microsoft Cloud Study Hub no GitHub">
+                      Explorar projeto no GitHub
+                  </a>
+              </div>
+          </div>
+      </article>
+      </section>
 
   </main>
 
