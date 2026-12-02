@@ -10,7 +10,7 @@ O site está organizado nas seguintes seções para uma navegação clara e obje
 - **Início:** Apresentação principal com diferenciais profissionais.
 - **Sobre:** Trajetória, motivações e visão de tecnologia.
 - **Experiência:** Linha do tempo com empresas e projetos relevantes.
-- **Projetos:** Trabalhos práticos com links para o GitHub, incluindo entregas recentes em IA aplicada, automação e análise operacional.
+- **Projetos:** Trabalhos práticos com links para o GitHub, incluindo IA aplicada, automação, análise operacional e validação de código HTML, CSS e JavaScript.
 - **Habilidades:** Competências técnicas, comportamentais e de gestão.
 - **Certificações:** Credenciais profissionais.
 - **Contato:** Canais para conexão profissional.
