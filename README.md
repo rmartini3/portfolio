@@ -1,4 +1,4 @@
-# Portfólio Profissional - Rafael Martiniano v2.0
+# Portfólio Profissional - Rafael Martiniano
 
 Bem-vindo ao repositório do meu portfólio profissional.
 Este projeto foi desenvolvido do zero para apresentar minhas habilidades, experiências e projetos no universo da tecnologia.
@@ -50,18 +50,13 @@ cd portfolio
 
 Para uma melhor experiência de desenvolvimento, recomenda-se usar a extensão **Live Server** no Visual Studio Code.
 
-## Mudanças Recentes (Refatoração v2.0)
+## Posicionamento
 
-- Refatoração do header mobile para melhor usabilidade (logo à esquerda, tema ao centro e menu à direita).
-- Melhoria no footer com ícones em SVG inline para adaptação de tema.
-- Aprimoramento de acessibilidade no menu mobile (tecla `Escape` e clique fora da área).
-- Padronização de comentários e ajustes de compatibilidade entre navegadores.
+Infraestrutura e Soluções Cloud, com foco em Microsoft 365, Azure, On-Premises, ambientes híbridos e suporte técnico N1/N2.
 
 ## Roadmap
 
 - [x] Reativar e atualizar a seção "Projetos" com trabalhos recentes.
-- [ ] Implementar animações de entrada para seções usando Intersection Observer API.
-- [ ] Adicionar formulário de contato funcional (atualmente usa `mailto`).
 - [ ] Otimizar carregamento de imagens e fontes.
 
 ## Contato
