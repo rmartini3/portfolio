@@ -73,3 +73,69 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+
+/* Formação, idiomas e ações */
+.sobre-formacao {
+  margin-top: 1.5rem;
+}
+
+.sobre-detalhes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.sobre-detalhe {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.sobre-detalhe h3 {
+  margin: 0 0 0.75rem;
+  color: var(--color-accent);
+}
+
+.sobre-detalhe p {
+  margin-bottom: 0;
+}
+
+.sobre-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.sobre-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.sobre-botao-primario {
+  background: var(--color-accent);
+  color: var(--color-bg-primary) !important;
+}
+
+.sobre-botao:hover {
+  text-decoration: none;
+  filter: brightness(1.08);
+}
+
+@media (max-width: 640px) {
+  .sobre-detalhes {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre-botao {
+    flex: 1 1 100%;
+  }
+}
