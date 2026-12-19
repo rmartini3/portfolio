@@ -1,103 +1,6 @@
 // =================================================================================
 // FUNÇÃO GENÉRICA PARA FUNDO ANIMADO
 // =================================================================================
-const setupAnimatedBackground = (container, boxCount = 100) => {
-  if (!container) return;
-  container.innerHTML = ''; // Limpa o container caso já tenha algo
-  for (let i = 0; i < boxCount; i++) {
-    const box = document.createElement('div');
-    box.classList.add('preloader-box'); // Reutiliza a mesma classe de estilo
-    const randomDuration = Math.random() * 15 + 10;
-    const randomDelay = Math.random() * 5;
-    box.style.animationDuration = `${randomDuration}s`;
-    box.style.animationDelay = `${randomDelay}s`;
-    container.appendChild(box);
-  }
-};
-
-// =================================================================================
-// PRELOADER - PÁGINA: index.html
-// =================================================================================
-const preloader = document.getElementById('preloader');
-if (preloader) {
-  // Verifica se o preloader já foi exibido nesta sessão
-  if (sessionStorage.getItem('preloaderShown') === 'true') {
-    preloader.classList.add('preloader-inactive');
-  } else {
-    // --- ELEMENTOS ---
-    const clockElement = document.getElementById('preloader-clock');
-    const loginContainer = document.getElementById('preloader-login-container');
-    const nameInput = document.getElementById('preloader-name-input');
-    const enterBtn = document.getElementById('preloader-enter-btn');
-    const skipBtn = document.getElementById('preloader-skip-btn');
-
-    // --- FUNÇÕES DE SETUP ---
-    const setupClock = () => {
-      const updateClock = () => {
-        const now = new Date();
-        const options = {
-          timeZone: 'America/Sao_Paulo',
-          year: 'numeric', month: '2-digit', day: '2-digit',
-          hour: '2-digit', minute: '2-digit', second: '2-digit',
-          hour12: false
-        };
-        const formatter = new Intl.DateTimeFormat('pt-BR', options);
-        const parts = formatter.formatToParts(now);
-        const dateParts = {};
-        parts.forEach(part => dateParts[part.type] = part.value);
-        clockElement.textContent = `${dateParts.day}/${dateParts.month}/${dateParts.year} ${dateParts.hour}:${dateParts.minute}:${dateParts.second}`;
-      };
-      updateClock();
-      setInterval(updateClock, 1000);
-    };
-
-    // --- FUNÇÕES DE TRANSIÇÃO ---
-    const hidePreloader = () => {
-      preloader.classList.add('hidden');
-      sessionStorage.setItem('preloaderShown', 'true');
-    };
-
-    const handleEnter = () => {
-      const userName = nameInput ? nameInput.value.trim() : '';
-      const hour = new Date(new Date().toLocaleString("en-US", {timeZone: "America/Sao_Paulo"})).getHours();
-      
-      let greeting;
-      if (hour >= 6 && hour < 12) {
-        greeting = "Bom dia";
-      } else if (hour >= 12 && hour < 18) {
-        greeting = "Boa tarde";
-      } else {
-        greeting = "Boa noite";
-      }
-
-      const messageText = userName 
-        ? `${greeting} ${userName}, seja bem-vindo ao meu portfólio.`
-        : `${greeting}, seja bem-vindo ao meu portfólio.`;
-
-      const finalMessage = document.createElement('div');
-      finalMessage.id = 'preloader-final-message';
-      finalMessage.textContent = messageText;
-
-      loginContainer.parentNode.replaceChild(finalMessage, loginContainer);
-
-      const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
-      setTimeout(hidePreloader, delay);
-    };
-
-    // --- INICIALIZAÇÃO ---
-    if (clockElement) setupClock();
-    const preloaderBackground = document.getElementById('preloader-background');
-    setupAnimatedBackground(preloaderBackground, 100);
-
-    if (enterBtn) {
-      enterBtn.addEventListener('click', handleEnter);
-      nameInput?.addEventListener('keydown', event => {
-        if (event.key === 'Enter') handleEnter();
-      });
-    }
-    skipBtn?.addEventListener('click', hidePreloader);
-  }
-}
 
 // =================================================================================
 // LÓGICA DO TEMA (APLICAÇÃO IMEDIATA)
@@ -115,7 +18,7 @@ const themeManager = {
   },
 
   updateIcons(theme) {
-    document.querySelectorAll('#theme-toggle, #preloader-theme-toggle').forEach(button => {
+    document.querySelectorAll('#theme-toggle').forEach(button => {
       const sunIcon = button.querySelector('.sun');
       const moonIcon = button.querySelector('.moon');
       if (!sunIcon || !moonIcon) return;
@@ -135,7 +38,7 @@ const themeManager = {
   listenForClicks() {
     // Usa delegação de eventos para funcionar com botões clonados
     document.body.addEventListener('click', (event) => {
-      if (event.target.closest('#theme-toggle, #preloader-theme-toggle')) {
+      if (event.target.closest('#theme-toggle')) {
         this.toggle();
       }
     });
@@ -180,13 +83,6 @@ document.addEventListener('DOMContentLoaded', () => {
   themeManager.listenForClicks();
   themeManager.updateIcons(document.body.dataset.theme); // Garante que os ícones estejam corretos no carregamento
 
-  // =================================================================================
-  // INICIALIZAÇÃO DE FUNDO ANIMADO DO HERO
-  // =================================================================================
-  const heroBackground = document.getElementById('hero-background');
-  if (heroBackground) {
-      setupAnimatedBackground(heroBackground, 50);
-  }
 });
 
 /*

@@ -208,15 +208,6 @@
 #cta .botao-destaque:hover {
   background: var(--color-card-bg);
 }
-
-/* ==== Preloader ==== */
-.preloader-logo {
-    width: 150px; /* Ajuste o tamanho conforme necessário */
-    height: auto;
-    -webkit-animation: pulse 2s infinite ease-in-out;
-    animation: pulse 2s infinite ease-in-out;
-}
-
 @-webkit-keyframes pulse {
     0% {
         -webkit-transform: scale(1);
@@ -373,6 +364,6 @@
   100% {
     -webkit-transform: translateY(100vh) rotate(720deg);
     transform: translateY(100vh) rotate(720deg);
-    opacity: 0;
+    opacity: 1;
   }
 }
